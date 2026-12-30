@@ -1,5 +1,5 @@
 import lmstudio as lms
-from config import LMSTUDIO_HOST
+from .config import LMSTUDIO_HOST
 
 
 def server_available() -> bool:

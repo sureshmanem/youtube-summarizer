@@ -1,7 +1,7 @@
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_openai import ChatOpenAI
-from config import LMSTUDIO_BASE_URL
+from .config import LMSTUDIO_BASE_URL
 
 template = """
 You are an AI Assistant. Summarize the following youtube video transcript in the following format:

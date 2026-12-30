@@ -44,6 +44,24 @@ Long videos need a larger context length; raise it if summaries look cut off.
 
 `yt-dlp` and `ffmpeg` are needed for videos without captions (audio is transcribed with Whisper).
 
+## Project Structure
+
+```
+app.py                  Streamlit UI (entry point)
+summarizer/
+  config.py             environment-based settings
+  lmstudio_models.py    list, load and unload LM Studio models
+  model.py              prompt template and summarize()
+  transcript.py         captions via youtube-transcript-api, Whisper fallback
+tests/                  unit tests (unittest)
+requirements.txt
+```
+
+Run the tests with:
+```
+python -m unittest discover -s tests -t .
+```
+
 ## Credits & License
 
 This project is a fork of [youtube-summarizer-ollama](https://github.com/AusaafAhmad/youtube-summarizer-ollama) by Ausaaf Ahmad, migrated from Ollama to LM Studio. See the Medium article for the original architecture:

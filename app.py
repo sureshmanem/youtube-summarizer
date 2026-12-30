@@ -1,8 +1,7 @@
 import streamlit as st
-import Transcript
-import lmstudio_models
-from model import summarize
-from config import LMSTUDIO_MODEL, LMSTUDIO_CONTEXT_LENGTH
+from summarizer import transcript as transcript_loader, lmstudio_models
+from summarizer.model import summarize
+from summarizer.config import LMSTUDIO_MODEL, LMSTUDIO_CONTEXT_LENGTH
 
 
 st.header("Youtube Video Summmarizer")
@@ -54,11 +53,12 @@ with st.form("root"):
 
 
 if submitted and link:
-    transcript = Transcript.get_transcript(link)
+    transcript = transcript_loader.get_transcript(link)
     with st.spinner(f"Summarizing with {selected}..."):
         model_id = lmstudio_models.ensure_loaded(selected, int(context_length))
         summary = summarize(transcript, model_id)
     st.header("Summary")
     st.write(summary)
     st.header("Transcript")
-    st.write(transcript)
+    # Plain text: avoid Markdown/LaTeX interpretation that changes fonts mid-transcript
+    st.text(transcript)

@@ -5,8 +5,9 @@ __pycache__/
 *.pyc
 .pytest_cache/
 
-# Audio downloaded for Whisper transcription (Transcript.py)
+# Audio downloaded for Whisper transcription (summarizer/transcript.py)
 downloads/
+docs/
 *.wav
 
 # Secrets / local config
@@ -17,6 +18,3 @@ downloads/
 .vscode/
 .idea/
 .DS_Store
-
-# Local notes (not published)
-migrationplan.md
